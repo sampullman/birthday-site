@@ -26,9 +26,8 @@ dist-ssr
 # Browser test artifacts
 .playwright-mcp
 
-# Raw source recordings — inputs only, never served (see CLAUDE.md).
-# The web-ready MP3s in public/audio/ are committed instead.
 original-media
+tmp
 
 # Local deploy target (real host/port live here, not in git).
 # Copy scripts/deploy.env.example to create it.
