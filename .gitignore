@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Browser test artifacts
+.playwright-mcp
+
+# Raw source recordings — inputs only, never served (see CLAUDE.md).
+# The web-ready MP3s in public/audio/ are committed instead.
+original-media
+
+# Local deploy target (real host/port live here, not in git).
+# Copy scripts/deploy.env.example to create it.
+scripts/deploy.env

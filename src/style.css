@@ -1,0 +1,434 @@
+:root {
+  --ink: #4a2b5f;
+  --ink-soft: rgba(74, 43, 95, 0.28);
+  --pink: #ff7bac;
+  --yellow: #ffd335;
+  --green: #5ed97b;
+  --purple: #9b6bf2;
+  --blue: #3bb8e8;
+  --paper: #fffdf6;
+  --display: 'Baloo 2', system-ui, sans-serif;
+  --body: 'Quicksand', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--body);
+  font-weight: 500;
+  color: var(--ink);
+  background:
+    radial-gradient(38rem 14rem at 15% 12%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(30rem 12rem at 85% 30%, rgba(255, 255, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, #7cd4f4 0%, #b5e8fa 45%, #ffd9ec 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 4px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  text-align: center;
+  padding-top: 0.25rem;
+}
+
+.cake {
+  position: relative;
+  z-index: 0;
+  border: none;
+  background: none;
+  padding: 0.35rem 0.7rem;
+  font-size: clamp(3.75rem, 13vw, 5.75rem);
+  line-height: 1;
+  animation: cake-wobble 2.6s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+.cake:hover {
+  transform: scale(1.07);
+}
+
+/* Soft pulsing glow behind the cake so it reads as "tap me!". */
+.cake::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 211, 53, 0.8),
+    rgba(255, 123, 172, 0.4) 58%,
+    transparent 78%
+  );
+  animation: cake-glow 1.9s ease-in-out infinite;
+}
+
+/* Little finger tapping the cake to invite a click. */
+.cake::after {
+  content: '👆';
+  position: absolute;
+  right: 0.02em;
+  bottom: 0.12em;
+  font-size: 0.42em;
+  filter: drop-shadow(0 2px 1px rgba(74, 43, 95, 0.3));
+  animation: cake-nudge 1.1s ease-in-out infinite;
+}
+
+.cake-pop {
+  animation:
+    cake-jump 0.5s ease,
+    cake-wobble 2.6s ease-in-out 0.5s infinite;
+}
+
+@keyframes cake-glow {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes cake-nudge {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(-0.05em, -0.18em) rotate(7deg);
+  }
+}
+
+@keyframes cake-wobble {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cake-jump {
+  30% {
+    transform: scale(1.25) rotate(6deg);
+  }
+  60% {
+    transform: scale(0.92) rotate(-4deg);
+  }
+}
+
+.headline {
+  margin: 0.35rem 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter-wrap {
+  display: inline-block;
+  animation: letter-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+.letter {
+  display: inline-block;
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink-soft);
+  animation: letter-wiggle 2.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem) scale(0.3) rotate(-12deg);
+  }
+}
+
+@keyframes letter-wiggle {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-0.3rem) rotate(2deg);
+  }
+}
+
+.subtitle {
+  margin: 0.5rem auto 0;
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 1.15rem;
+  box-shadow: 0 5px 0 var(--ink-soft);
+  transform: rotate(-1.5deg);
+}
+
+/* ---------- Sticker cards ---------- */
+
+/* Two boards sit side by side on laptops/tablets, stack on phones so the
+   whole page fits one screen without scrolling on larger displays. */
+.boards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 46rem) {
+  .boards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.board {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 1.5rem;
+  box-shadow: 0 7px 0 var(--ink-soft);
+  padding: 1rem 1rem 1.1rem;
+}
+
+.board h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.hint {
+  margin: 0.1rem 0 0.75rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* ---------- Voice message buttons (tap to play) ---------- */
+
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.voice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.7rem 0.4rem 0.55rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--btn-color, var(--yellow));
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.voice-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.voice-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+/* ---------- Song buttons ---------- */
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.song-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 1.1rem;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.song-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.song-btn.is-playing {
+  background: var(--green);
+}
+
+.song-btn.is-playing .song-emoji {
+  animation: song-dance 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes song-dance {
+  from {
+    transform: rotate(-10deg) scale(1);
+  }
+  to {
+    transform: rotate(10deg) scale(1.15);
+  }
+}
+
+.song-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.song-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.song-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.song-status {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.song-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  font-size: 1rem;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 0.25rem;
+  transform: rotate(-1deg);
+}
+
+/* ---------- Balloons ---------- */
+
+#balloons {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  bottom: 0;
+  animation: balloon-rise linear infinite;
+}
+
+.balloon-sway {
+  display: inline-block;
+  animation: balloon-sway ease-in-out infinite alternate;
+}
+
+@keyframes balloon-rise {
+  from {
+    transform: translateY(15vh);
+  }
+  to {
+    transform: translateY(-115vh);
+  }
+}
+
+@keyframes balloon-sway {
+  from {
+    transform: translateX(-0.6rem) rotate(-6deg);
+  }
+  to {
+    transform: translateX(0.6rem) rotate(6deg);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-wrap,
+  .letter,
+  .cake,
+  .cake-pop,
+  .cake::before,
+  .cake::after,
+  .song-btn.is-playing .song-emoji {
+    animation: none;
+  }
+}

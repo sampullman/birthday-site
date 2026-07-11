@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>"
+    />
+    <title>Chúc mừng sinh nhật!</title>
+  </head>
+  <body>
+    <div id="balloons" aria-hidden="true"></div>
+    <main>
+      <header class="hero">
+        <button id="cake" class="cake" type="button" aria-label="Bấm vào bánh để bắn pháo giấy">🎂</button>
+        <h1 id="headline" class="headline">Chúc mừng sinh nhật!</h1>
+        <p id="subtitle" class="subtitle"></p>
+      </header>
+
+      <div class="boards">
+        <section class="board" aria-labelledby="voices-title">
+          <h2 id="voices-title">Lời chúc bằng giọng nói 🎙️</h2>
+          <p class="hint">Bấm để nghe lời chúc gửi Chito nhé!</p>
+          <div id="voice-grid" class="voice-grid"></div>
+        </section>
+
+        <section class="board" aria-labelledby="songs-title">
+          <h2 id="songs-title">Nhạc sinh nhật 🎶</h2>
+          <p class="hint">Bấm để bật nhạc, bấm lần nữa để tắt nhé!</p>
+          <div id="song-list" class="song-list"></div>
+        </section>
+      </div>
+
+      <footer id="footer" class="footer"></footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
